@@ -1,0 +1,42 @@
+##############################################
+# 🚫 Paquete Anti-Phishing Avanzado para Pi-hole
+# Autor: D4rkTux
+# Descripción: Bloquea dominios falsos o de phishing
+# que intentan hacerse pasar por servicios populares.
+##############################################
+
+##########################
+# 🟢 GOOGLE / GMAIL / DRIVE
+##########################
+g[o0]{1,2}g[l1i]{1,2}e.*(login|verify|secure|auth|update|support|account|signin|mail|pay|help)
+(^|-)google[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+
+##########################
+# 🔵 MICROSOFT / OUTLOOK / OFFICE
+##########################
+micros[o0]ft.*(login|secure|verify|auth|update|support|account|signin|mail|help)
+outl[o0]ok.*(login|auth|verify|secure|mail)
+office365.*(auth|secure|verify|update|signin)
+(^|-)microsoft[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+(^|-)outlook[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+
+##########################
+# 🟡 PAYPAL
+##########################
+paypa[l1i].*(verify|secure|auth|login|update|account|help)
+(^|-)paypal[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+
+##########################
+# 🔴 FACEBOOK / META / INSTAGRAM
+##########################
+faceb[o0]{1,2}k.*(login|verify|secure|auth|update|support|account|signin|help)
+insta(gra|qram).*secure
+meta.*(auth|verify|login|help|support)
+(^|-)facebook[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+(^|-)instagram[^.]*\.(ru|xyz|tk|top|click|zip|link|info|biz|cn|su|ga)$
+
+##############################################
+# Fin del archivo
+# Copiar este contenido en /etc/pihole/regex.list
+# o importarlo desde la interfaz web de Pi-hole
+##############################################
